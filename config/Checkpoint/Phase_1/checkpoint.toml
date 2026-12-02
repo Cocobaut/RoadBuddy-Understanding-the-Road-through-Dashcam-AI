@@ -1,0 +1,66 @@
+# ==============================================================================
+# RoadBuddy AI - Phase 1 Model Checkpoints
+# ==============================================================================
+
+[metadata]
+project_name = "RoadBuddy AI"
+phase = 1
+description = "Tập hợp tất cả các file checkpoint và trọng số mô hình đã huấn luyện của Phase 1"
+workspace_root = "E:/AI Competition/Zalo_AIC_2025/RoadBuddy_AI"
+
+# ------------------------------------------------------------------------------
+# 1. PERCEPTION BRANCH 1: TRAFFIC SIGNS & LIGHTS
+# ------------------------------------------------------------------------------
+
+# Nhận diện biển báo giao thông (Traffic Sign Detection - YOLOv26l)
+[traffic_sign]
+architecture = "YOLOv26l"
+best = "src/Phase_1/Train/Perception_Branch_1/result_train_traffic_sign/checkpoint/best.pt"
+last = "src/Phase_1/Train/Perception_Branch_1/result_train_traffic_sign/checkpoint/last.pt"
+checkpoint = "src/Phase_1/Train/Perception_Branch_1/result_train_traffic_sign/checkpoint/checkpoint_sign.pt"
+
+# Nhận diện đèn tín hiệu giao thông (Traffic Light Detection)
+[traffic_light]
+architecture = "YOLOv26"
+best = "src/Phase_1/Train/Perception_Branch_1/result_train_traffic_light/runs_traffic_light/yolo26_traffic_light/weights/best.pt"
+last = "src/Phase_1/Train/Perception_Branch_1/result_train_traffic_light/runs_traffic_light/yolo26_traffic_light/weights/last.pt"
+checkpoint = "src/Phase_1/Train/Perception_Branch_1/result_train_traffic_light/checkpoint/checkpoint_light.pt"
+
+# Cơ sở dữ liệu Vector Embeddings biển báo (DINOv2)
+[traffic_sign_embeddings]
+architecture = "DINOv2"
+embeddings_db = "src/Phase_1/Train/Perception_Branch_1/result_DINOv2/traffic_sign_embeddings_db.pt"
+
+# ------------------------------------------------------------------------------
+# 2. PERCEPTION BRANCH 2: LANE PERCEPTION
+# ------------------------------------------------------------------------------
+
+# Nhận diện làn đường & khoảng cách tim làn (Lane Detection & Ego Offset)
+[lane_detection]
+architecture = "CLRNet"
+best = "src/Phase_1/Train/Perception_Branch_2/result_train_lane_ego_offset/runs_clrnet_lane/best.pt"
+checkpoint = "src/Phase_1/Train/Perception_Branch_2/result_train_lane_ego_offset/checkpoint/checkpoint_lane.pt"
+
+# ------------------------------------------------------------------------------
+# 3. PERCEPTION BRANCH 3: ROAD SURFACE MARKING
+# ------------------------------------------------------------------------------
+
+# Nhận diện ký hiệu mặt đường & vạch kẻ đường (Road Surface Marking)
+[road_surface]
+architecture = "YOLOv26-Seg"
+best = "src/Phase_1/Train/Perception_Branch_3/result_road_surface_making/best_surface.pt"
+checkpoint = "src/Phase_1/Train/Perception_Branch_3/result_road_surface_making/checkpoint_surface.pt"
+
+# ------------------------------------------------------------------------------
+# 4. TASK OCR: TEXT DETECTION & RECOGNITION
+# ------------------------------------------------------------------------------
+
+# Phát hiện vùng chữ trên biển báo & hình ảnh (Scene Text Detection)
+[text_detection]
+architecture = "DBNet"
+best = "src/Phase_1/Train/OCR/text_detection/result_train_text_detection/dbnet_best.pth"
+
+# Nhận diện chữ tiếng Việt (Scene Text Recognition)
+[text_recognition]
+architecture = "VietOCR"
+best = "src/Phase_1/Train/OCR/text_recognition/result_train_text_recognition/vietocr_best.pth"

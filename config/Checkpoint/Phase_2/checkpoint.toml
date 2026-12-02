@@ -1,0 +1,10 @@
+# ==============================================================================
+# RoadBuddy AI - Phase 2: Keyframe Selection & Temporal Grounding Checkpoints
+# ==============================================================================
+# Paths are relative to the repository root (E:\AI Competition\Zalo_AIC_2025\RoadBuddy_AI)
+
+[siglip2_temporal_grounding]
+siglip2_best_hf = "src/Phase_2/Train/outputs/checkpoint/siglip2_best_hf"
+best = "src/Phase_2/Train/outputs/checkpoint/siglip2_best.pt"
+last = "src/Phase_2/Train/outputs/checkpoint/siglip2_last.pt"
+training_metrics = "src/Phase_2/Train/outputs/checkpoint/siglip2_training_metrics.json"

@@ -1,0 +1,28 @@
+# ==============================================================================
+# RoadBuddy AI - Phase 3 Hybrid Graph-RAG Checkpoints & Indices
+# ==============================================================================
+
+[metadata]
+project_name = "RoadBuddy AI"
+phase = 3
+architecture = "Hybrid Graph-RAG (BM25Okapi + Multi-View Dense Vector + Multi-Relational Legal Graph)"
+workspace_root = "E:/AI Competition/Zalo_AIC_2025/RoadBuddy_AI"
+total_legal_nodes = 879
+total_graph_edges = 17762
+
+[dense_retriever]
+model_name = "intfloat/multilingual-e5-base"
+embedding_dim = 768
+embeddings_db = "src/Phase_3/Train/outputs/legal_dense_embeddings_db.pt"
+
+[sparse_retriever]
+algorithm = "BM25Okapi_MultiField_Vietnamese"
+k1 = 1.5
+b = 0.75
+bm25_index = "src/Phase_3/Train/outputs/bm25_sparse_index.pkl"
+
+[legal_knowledge_graph]
+graph_json = "src/Phase_3/Train/outputs/legal_knowledge_graph.json"
+graph_pkl = "src/Phase_3/Train/outputs/legal_knowledge_graph.pkl"
+corpus_nodes = "src/Phase_3/Train/outputs/legal_corpus_nodes.json"
+verification_report = "src/Phase_3/Train/outputs/rag_verification_report.json"

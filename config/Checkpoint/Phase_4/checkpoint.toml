@@ -1,0 +1,16 @@
+# ==============================================================================
+# RoadBuddy AI - Phase 4: Multimodal VLM (Qwen2.5-VL) Reasoning Checkpoints
+# ==============================================================================
+# Paths are relative to the repository root (E:\AI Competition\Zalo_AIC_2025\RoadBuddy_AI)
+
+[metadata]
+project_name = "RoadBuddy AI"
+phase = 4
+architecture = "Qwen2.5-VL-7B-Instruct + 4-Bit NF4 QLoRA + rsLoRA (r=32, alpha=64) + Vision-Language Merger Adapter"
+inference_strategy = "Dual-Pass Logit-Calibrated Option Scoring + Multi-Image (Keyframes + High-Res Sign Crops) + 4-Section Evidence CoT"
+
+[qwen25_vl_legal_reasoner]
+base_model = "Qwen/Qwen2.5-VL-7B-Instruct"
+best_lora_adapter = "src/Phase_4/Train/outputs/checkpoint/qwen25_vl_best_lora_hf"
+last_lora_adapter = "src/Phase_4/Train/outputs/checkpoint/qwen25_vl_last_lora_hf"
+training_metrics = "src/Phase_4/Train/outputs/checkpoint/qwen25_vl_training_metrics.json"
